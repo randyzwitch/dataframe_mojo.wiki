@@ -5,6 +5,7 @@ Implementation history, benchmark results, and one-off experiments live here so 
 ## Research notes
 
 - [Benchmark history](benchmarks)
+- [Current overall benchmark, sorted by 1M ratio](overall-benchmark-2026-09-22)
 - [CPU performance evaluation](cpu-performance-evaluation)
 - [CSV pipeline, issue 152](csv-pipeline-152)
 - [Polars CSV source mapping](csv-polars-port)
