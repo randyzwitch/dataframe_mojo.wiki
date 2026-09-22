@@ -479,3 +479,43 @@ full reads were 96.27 vs 96.89 ms and projected reads were 64.39 vs 67.08 ms
 and projected reads were 66.51 vs 62.84 ms. This fast path was also discarded.
 Further scanner work needs an isolated `CountLines` throughput measurement,
 not another branch on the mixed end-to-end timing alone.
+
+## Current #152 completion check (2026-09-22)
+
+On merged `main` at `4e5ded3`, the maintained eight-column reference benchmark
+(`pixi run -e oracle bench-polars --csv-only --sizes 1000000 --threads N
+--reps 7`) produced the following best warmed reads against pinned Polars
+1.44.2. The benchmark checks equal row counts and order-insensitive totals
+before comparing times.
+
+| Rows | Threads | Mojo ms | Polars ms | Mojo / Polars |
+|---:|---:|---:|---:|---:|
+| 1,000,000 | 1 | 358.18 | 210.57 | 1.70 |
+| 1,000,000 | 32 | 18.02 | 12.99 | 1.39 |
+
+Mojo scales 19.9x from one to 32 threads on that reference file; Polars
+scales 16.2x in these runs. Both original timing criteria (within 2x at
+1M/32 and at least 12x Mojo scaling) are met. The previously recorded
+instrumented range distribution had a maximum about 2.2x its median bucket;
+that trace was made on the same CSV pipeline before unrelated expression and
+repository-cleanup merges, not rerun for this check.
+
+Ten focused modules passed on current main: `test_csv`, `test_csv_parallel`,
+`test_csv_reader`, `test_csv_scan`, `test_csv_splitfields`, `test_csv_numeric`,
+`test_csv_integer_reader`, `test_csv_consumers`, `test_csv_fuzz`, and
+`test_chunked_consumers`. The differential oracle matched Polars for 100/100
+seeds. The public CSV numeric parsers take borrowed `StringSlice` values and
+use no owned `String` conversion on successful or rejected numeric fields;
+reader error context is assembled only after a parse raises.
+
+The original workplan's scalar-reader equivalence criterion is historical:
+#161 replaced the reader and intentionally adopted Polars behavior where the
+old reader differed. Current public-contract tests and the Polars oracle are
+the semantic checks. #149 remains open for **shared cast** parsing, not CSV.
+#151 remains broader than CSV because it also covers all kernel consumers and
+memory accounting; the CSV output already assembles chunk references without
+copying values. The 5M-row results above show that the remaining ratio varies
+by projection and thread count. The two new tuning ideas tested here did not
+justify changing the source-aligned reader, so any future work on that gap
+should start with a narrower, isolated profile rather than keeping #152 open
+as an indefinite performance umbrella.
