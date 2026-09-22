@@ -16,4 +16,23 @@ Merged `main` at `4e5ded3`, Polars 1.44.2, Linux x86-64, 32 threads. `pixi run -
 | nullable_compare | 2.20 / 3.12 | 0.71x | 5.66 / 3.99 | 1.42x |
 | csv_read | 5.66 / 2.39 | 2.37x | 18.32 / 16.45 | 1.11x |
 
-The large-filter improvement is proposed separately in [PR #167](https://github.com/randyzwitch/dataframe_mojo/pull/167); this table remains the merged-main baseline for judging each PR independently.
+The large-filter improvement merged in [PR #167](https://github.com/randyzwitch/dataframe_mojo/pull/167); this table remains the earlier merged-main baseline for judging each PR independently.
+
+## Candidate integration after PR #167
+
+Current merged `main` at `869c2c0` plus the unmerged changes in [PR #169](https://github.com/randyzwitch/dataframe_mojo/pull/169), [PR #170](https://github.com/randyzwitch/dataframe_mojo/pull/170), and [PR #171](https://github.com/randyzwitch/dataframe_mojo/pull/171). Built as one optimized runner; `bench-polars --reps 7` verified row counts and checksums against Polars 1.44.2. This is an integration checkpoint, not a new merged-main baseline. Ratios use the displayed rounded milliseconds and are sorted by the 1M ratio.
+
+| Workload | 100k Mojo / Polars | 100k ratio | 1M Mojo / Polars | 1M ratio |
+|---|---:|---:|---:|---:|
+| join_inner | 12.98 / 4.06 | 3.20x | 115.17 / 26.66 | 4.32x |
+| sort_multi | 22.66 / 6.98 | 3.25x | 143.18 / 52.56 | 2.72x |
+| grouped_high | 5.27 / 2.84 | 1.86x | 33.25 / 14.28 | 2.33x |
+| global_sum | 0.24 / 0.14 | 1.71x | 0.58 / 0.26 | 2.23x |
+| filter | 7.25 / 4.49 | 1.61x | 14.65 / 7.14 | 2.05x |
+| grouped_str | 4.94 / 2.02 | 2.45x | 29.49 / 14.81 | 1.99x |
+| grouped_low | 4.16 / 1.82 | 2.29x | 22.44 / 12.17 | 1.84x |
+| grouped_skew | 4.28 / 1.70 | 2.52x | 23.35 / 15.24 | 1.53x |
+| arithmetic_chain | 2.35 / 3.19 | 0.74x | 8.17 / 5.57 | 1.47x |
+| nullable_compare | 2.20 / 3.37 | 0.65x | 5.80 / 5.20 | 1.12x |
+| csv_read | 5.79 / 2.59 | 2.24x | 19.12 / 19.83 | 0.96x |
+
