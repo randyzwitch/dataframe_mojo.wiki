@@ -519,3 +519,33 @@ by projection and thread count. The two new tuning ideas tested here did not
 justify changing the source-aligned reader, so any future work on that gap
 should start with a narrower, isolated profile rather than keeping #152 open
 as an indefinite performance umbrella.
+
+## One-gigabyte, ten-column reader check for #107
+
+The archived `experiments/cpu110/generate_streaming_1gb.py` fixture already
+present in `build/` is 20,000,000 rows and at least 1 GiB. An optimized
+public-reader binary built from current main with the archived
+`csv_10col_bench.mojo` used an explicit ten-column schema and
+`DATAFRAME_THREADS=32`. Seven warmed reads took 343.56, 365.48, 364.59,
+368.02, 361.35, 364.46, and 350.39 ms; best 343.56 ms. Pinned Polars
+1.44.2 read the same file with the same schema and 32 threads in 253.80,
+222.25, 204.24, 204.46, 202.10, 200.81, and 204.40 ms; best 200.81 ms.
+The best-read ratio is 1.71. Both returned 20 million rows and ten columns.
+
+`/usr/bin/time -v` reported peak RSS of 2,896,992 KiB for Mojo and
+6,785,600 KiB for Polars. Both benchmark processes retained a warm frame
+while taking seven reads; these are process peaks, not a precise allocator
+breakdown. Polars estimated the output frame at 1,642,500,217 bytes, so
+Mojo's process peak was about 1.8x that frame size. The fixture remained in
+`build/`, and the harness remained in the wiki; neither is tracked in the
+source checkout.
+
+A separate instrumented build of the same reader reported 513 decode jobs.
+On warmed 32-thread reads, the boundary-count scan was about 114–134 ms;
+job publication itself was under 1 ms. The remaining join interval was about
+186–210 ms, and ordered frame gathering plus chunk-reference assembly was
+about 8–9 ms. Producer scanning and worker decoding overlap, so those
+intervals cannot simply be added as independent costs. The trace confirms
+that most remaining large-file time is scanning and decoding, rather than
+copying values at assembly. Instrumented timings are diagnostic; the ratio
+above comes from unmodified optimized binaries.
