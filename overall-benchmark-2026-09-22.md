@@ -35,4 +35,3 @@ Current merged `main` at `869c2c0` plus the unmerged changes in [PR #169](https:
 | arithmetic_chain | 2.35 / 3.19 | 0.74x | 8.17 / 5.57 | 1.47x |
 | nullable_compare | 2.20 / 3.37 | 0.65x | 5.80 / 5.20 | 1.12x |
 | csv_read | 5.79 / 2.59 | 2.24x | 19.12 / 19.83 | 0.96x |
-
