@@ -4,7 +4,7 @@ Reference: Polars Python **1.44.2**, tag py-1.44.2, commit
 1bd8ec12f42d40fcec62badf32ef2177d2377d8d. The source root is
 https://github.com/pola-rs/polars/tree/py-1.44.2/crates/polars-io/src/csv/read.
 Polars-derived code is covered by the retained
-[license](https://github.com/randyzwitch/dataframe_mojo/blob/main/third_party/POLARS_LICENSE).
+[license](https://github.com/randyzwitch/dataframe_mojo/blob/main/THIRD_PARTY_NOTICES.md).
 
 ## Current integration state
 
