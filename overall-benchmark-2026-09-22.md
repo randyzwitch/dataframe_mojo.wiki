@@ -35,3 +35,21 @@ Current merged `main` at `869c2c0` plus the unmerged changes in [PR #169](https:
 | arithmetic_chain | 2.35 / 3.19 | 0.74x | 8.17 / 5.57 | 1.47x |
 | nullable_compare | 2.20 / 3.37 | 0.65x | 5.80 / 5.20 | 1.12x |
 | csv_read | 5.79 / 2.59 | 2.24x | 19.12 / 19.83 | 0.96x |
+
+## Candidate integration through PR #175
+
+Merged `main` at `b3096ef` plus the unmerged changes in [PRs #170–#175](https://github.com/randyzwitch/dataframe_mojo/pulls). Polars 1.44.2, Linux x86-64, 32 threads. Each of three matched `bench-polars --reps 7` runs checked row counts and checksums; cells are medians of the reported times. Ratios are median Mojo / median Polars and rows are sorted by the 1M ratio. This is an integration checkpoint, not a merged-main baseline.
+
+| workload | 100k Mojo / Polars | 100k ratio | 1M Mojo / Polars | 1M ratio |
+|---|---:|---:|---:|---:|
+| global_sum | 0.24 / 0.12 | 2.00x | 0.59 / 0.24 | 2.46x |
+| grouped_high | 5.31 / 2.86 | 1.86x | 32.00 / 15.51 | 2.06x |
+| grouped_str | 4.96 / 2.16 | 2.30x | 29.66 / 15.35 | 1.93x |
+| sort_multi | 16.75 / 7.46 | 2.25x | 99.48 / 52.23 | 1.90x |
+| filter | 7.35 / 4.13 | 1.78x | 14.77 / 7.91 | 1.87x |
+| grouped_low | 4.19 / 1.85 | 2.26x | 22.91 / 13.54 | 1.69x |
+| grouped_skew | 4.30 / 2.40 | 1.79x | 23.67 / 14.03 | 1.69x |
+| join_inner | 3.43 / 5.32 | 0.64x | 42.55 / 25.82 | 1.65x |
+| arithmetic_chain | 2.40 / 4.39 | 0.55x | 8.37 / 5.53 | 1.51x |
+| nullable_compare | 2.22 / 3.64 | 0.61x | 5.90 / 4.35 | 1.36x |
+| csv_read | 5.66 / 2.63 | 2.15x | 18.79 / 18.95 | 0.99x |
