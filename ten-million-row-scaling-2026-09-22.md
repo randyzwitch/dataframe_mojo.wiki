@@ -50,8 +50,8 @@ One complete matched `bench-polars --sizes 10000000 --reps 3 --threads 32` check
 | join_inner | 398.29 | 166.79 | 2.39x |
 | grouped_low | 197.89 | 106.90 | 1.85x |
 | sort_multi | 1096.09 | 600.59 | 1.82x |
-| grouped_skew | 201.78 | 129.82 | 1.55x |
 | csv_read | 140.22 | 88.92 | 1.58x |
+| grouped_skew | 201.78 | 129.82 | 1.55x |
 | arithmetic_chain | 14.27 | 9.82 | 1.45x |
 | nullable_compare | 10.02 | 7.11 | 1.41x |
 | grouped_high | 194.69 | 168.96 | 1.15x |
