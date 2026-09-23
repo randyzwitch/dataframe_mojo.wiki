@@ -181,3 +181,23 @@ Merged `main` at `eb23bee` plus the unmerged performance changes in [PRs #175–
 | global_sum | 0.07 / 0.13 | 0.54x | 0.26 / 0.27 | 0.96x |
 
 The narrowest 100k margin is grouped_str at 1.92x. Individual runs vary, and CI on the newest PRs is still pending at this checkpoint.
+
+## Candidate integration through PR #189
+
+Merged `main` at `eb23bee` plus the unmerged performance changes in PRs #175–#178 and #180–#189. The optimized runner used Polars 1.44.2 and 32 threads on Linux x86-64. Five complete matched `bench-polars --reps 7` runs checked row counts and checksums; each cell is the median time across runs. Ratios use unrounded medians and rows are sorted by the 1M ratio. These PRs remain individually reviewable.
+
+| Workload | 100k Mojo / Polars | 100k ratio | 1M Mojo / Polars | 1M ratio |
+|---|---:|---:|---:|---:|
+| grouped_high | 4.10 / 2.95 | 1.39x | 26.06 / 13.53 | 1.93x |
+| join_inner | 3.29 / 5.26 | 0.63x | 49.16 / 26.16 | 1.88x |
+| grouped_low | 3.13 / 1.96 | 1.60x | 23.15 / 13.61 | 1.70x |
+| sort_multi | 12.84 / 7.07 | 1.82x | 87.90 / 54.46 | 1.61x |
+| grouped_skew | 3.24 / 2.32 | 1.40x | 23.96 / 15.92 | 1.51x |
+| filter | 4.86 / 4.87 | 1.00x | 11.40 / 7.88 | 1.45x |
+| arithmetic_chain | 1.39 / 3.67 | 0.38x | 6.52 / 5.64 | 1.16x |
+| global_sum | 0.07 / 0.13 | 0.54x | 0.25 / 0.22 | 1.14x |
+| nullable_compare | 1.22 / 3.83 | 0.32x | 5.24 / 4.94 | 1.06x |
+| csv_read | 4.74 / 2.76 | 1.72x | 18.26 / 17.57 | 1.04x |
+| grouped_str | 3.93 / 2.09 | 1.88x | 15.11 / 15.48 | 0.98x |
+
+The largest default median ratio is now 1.93x at 1M grouped_high. Separate 10M scaling remains a more demanding check, especially filter and join.
