@@ -21,3 +21,21 @@ A single `pixi run -e oracle bench-polars --sizes 10000000 --reps 3` run using a
 ## Expression batch-size exploration
 
 With the combined PR runner plus histogram reuse, changing only the `with_columns` default batch from 1,024 to 8,192 rows reduced the 10M nullable comparison from 10.40–10.87 ms to 6.22–6.50 ms in two paired runs. Arithmetic changed from 33.96–35.28 ms to 32.50–33.16 ms. This was an experiment in a temporary worktree and is not a PR: the larger batch changes an API default, and the arithmetic gap remains above 2x Polars. The experimental source change was reverted.
+
+## Candidate integration through PR #187
+
+One matched `bench-polars --sizes 10000000 --reps 3 --threads 32` checkpoint with merged `main` at `eb23bee` plus unmerged performance PRs #175–#178 and #180–#187. The oracle checked row counts and checksums. This is a scaling check, not a stable median. Rows are sorted by the 10M ratio.
+
+| Workload | Mojo ms | Polars ms | Mojo / Polars |
+|---|---:|---:|---:|
+| arithmetic_chain | 34.46 | 10.61 | 3.2x |
+| filter | 69.85 | 29.77 | 2.3x |
+| join_inner | 401.22 | 172.55 | 2.3x |
+| grouped_str | 262.70 | 131.89 | 2.0x |
+| grouped_skew | 197.93 | 110.36 | 1.8x |
+| grouped_low | 200.40 | 111.67 | 1.8x |
+| sort_multi | 1086.83 | 603.25 | 1.8x |
+| global_sum | 2.23 | 1.29 | 1.7x |
+| csv_read | 144.16 | 101.22 | 1.4x |
+| nullable_compare | 11.14 | 8.08 | 1.4x |
+| grouped_high | 191.95 | 161.89 | 1.2x |
