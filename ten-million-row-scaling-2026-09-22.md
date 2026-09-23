@@ -7,9 +7,9 @@ A single `pixi run -e oracle bench-polars --sizes 10000000 --reps 3` run using a
 | arithmetic_chain | 37.17 | 9.21 | 4.04x |
 | filter | 68.94 | 28.20 | 2.44x |
 | join_inner | 401.17 | 167.23 | 2.40x |
+| grouped_skew | 216.66 | 118.29 | 1.83x |
 | grouped_str | 260.63 | 143.20 | 1.82x |
 | grouped_low | 199.68 | 110.48 | 1.81x |
-| grouped_skew | 216.66 | 118.29 | 1.83x |
 | sort_multi | 1070.98 | 606.20 | 1.77x |
 | nullable_compare | 11.29 | 6.83 | 1.65x |
 | csv_read | 148.40 | 92.69 | 1.60x |
