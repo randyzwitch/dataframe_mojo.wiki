@@ -59,3 +59,23 @@ One complete matched `bench-polars --sizes 10000000 --reps 3 --threads 32` check
 | grouped_str | 100.82 | 151.54 | 0.67x |
 
 The two remaining >2x rows at this size are filter and join. Their absolute times are approximately 69 ms and 398 ms, respectively.
+
+## Candidate integration through PR #191
+
+Merged `main` at `eb23bee` plus unmerged performance PRs #175–#178 and #180–#191. Three complete matched `bench-polars --sizes 10000000 --reps 3 --threads 32` runs checked row counts and checksums. Each cell is the median time across runs; ratios use unrounded medians and rows are sorted by the 10M ratio. This remains an integration checkpoint while the PRs are open.
+
+| Workload | Mojo ms | Polars ms | Mojo / Polars |
+|---|---:|---:|---:|
+| filter | 54.61 | 29.29 | 1.86x |
+| grouped_low | 201.44 | 110.09 | 1.83x |
+| sort_multi | 1088.17 | 596.35 | 1.82x |
+| grouped_skew | 201.85 | 122.94 | 1.64x |
+| arithmetic_chain | 15.62 | 9.67 | 1.62x |
+| nullable_compare | 10.42 | 6.96 | 1.50x |
+| csv_read | 138.62 | 95.92 | 1.45x |
+| grouped_high | 192.11 | 170.47 | 1.13x |
+| global_sum | 1.73 | 1.61 | 1.07x |
+| grouped_str | 99.32 | 139.28 | 0.71x |
+| join_inner | 83.00 | 170.50 | 0.49x |
+
+All 11 measured 10M workloads have median ratios below 2x. The largest is filter at 1.86x.
