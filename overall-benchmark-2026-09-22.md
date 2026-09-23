@@ -143,3 +143,21 @@ Polars 1.44.2; 32 configured threads; each run uses best of seven timed repetiti
 | nullable_compare | 2.01 / 3.41 | 0.59x | 5.90 / 4.53 | 1.30x |
 | csv_read | 4.69 / 2.68 | 1.75x | 19.02 / 16.65 | 1.14x |
 | global_sum | 0.07 / 0.15 | 0.47x | 0.25 / 0.27 | 0.93x |
+
+## Candidate integration through PR #185
+
+Polars 1.44.2; 32 configured threads; each run uses best of seven timed repetitions and verifies rows/checksums. Merged `main` at `eb23bee` plus the unmerged changes in [PRs #175–#178](https://github.com/randyzwitch/dataframe_mojo/pulls) and [#180–#185](https://github.com/randyzwitch/dataframe_mojo/pulls). This is an integration checkpoint, not a merged-main baseline. Five matched runs were used for this table. Ratios use median Mojo / median Polars.
+
+| workload | 100k Mojo / Polars | 100k ratio | 1M Mojo / Polars | 1M ratio |
+|---|---:|---:|---:|---:|
+| grouped_high | 4.08 / 2.99 | 1.36x | 27.99 / 13.65 | 2.05x |
+| grouped_str | 3.92 / 2.06 | 1.90x | 29.81 / 15.14 | 1.97x |
+| join_inner | 3.23 / 5.06 | 0.64x | 48.51 / 26.25 | 1.85x |
+| grouped_low | 3.14 / 1.84 | 1.71x | 23.22 / 13.89 | 1.67x |
+| sort_multi | 12.70 / 7.40 | 1.72x | 86.36 / 52.96 | 1.63x |
+| filter | 4.87 / 4.76 | 1.02x | 11.16 / 6.95 | 1.61x |
+| grouped_skew | 3.24 / 2.36 | 1.37x | 23.63 / 15.91 | 1.49x |
+| arithmetic_chain | 1.38 / 4.34 | 0.32x | 7.99 / 5.47 | 1.46x |
+| nullable_compare | 1.23 / 3.76 | 0.33x | 5.25 / 4.56 | 1.15x |
+| csv_read | 4.73 / 2.95 | 1.60x | 18.68 / 17.27 | 1.08x |
+| global_sum | 0.07 / 0.12 | 0.58x | 0.26 / 0.25 | 1.04x |

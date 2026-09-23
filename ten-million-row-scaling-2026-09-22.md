@@ -1,0 +1,19 @@
+# Ten-million-row scaling, 2026-09-22
+
+A single `pixi run -e oracle bench-polars --sizes 10000000 --reps 3` run using an optimized runner combining merged `main` at `eb23bee` and unmerged performance PRs #175–#178 and #180–#185. Polars 1.44.2 and Mojo used 32 configured threads on Linux x86-64. The runner and Polars agreed on every reported row count and checksum. Times are the best of three warmed repetitions, in milliseconds. Rows are sorted by the 10M ratio.
+
+| workload | Mojo ms | Polars ms | Mojo / Polars |
+|---|---:|---:|---:|
+| arithmetic_chain | 37.17 | 9.21 | 4.04x |
+| filter | 68.94 | 28.20 | 2.44x |
+| join_inner | 401.17 | 167.23 | 2.40x |
+| grouped_str | 260.63 | 143.20 | 1.82x |
+| grouped_low | 199.68 | 110.48 | 1.81x |
+| grouped_skew | 216.66 | 118.29 | 1.83x |
+| sort_multi | 1070.98 | 606.20 | 1.77x |
+| nullable_compare | 11.29 | 6.83 | 1.65x |
+| csv_read | 148.40 | 92.69 | 1.60x |
+| grouped_high | 207.65 | 169.08 | 1.23x |
+| global_sum | 2.07 | 1.67 | 1.24x |
+
+`arithmetic_chain` has shown substantial run-to-run variance at 10M. Separate alternating-process comparisons found that [PR #184](https://github.com/randyzwitch/dataframe_mojo/pull/184) improved its median from 79.88 to 55.02 ms and [PR #185](https://github.com/randyzwitch/dataframe_mojo/pull/185), tested against merged main alone, improved it from 69.06 to 39.72 ms. The combined run above remains over 2x Polars, so more work is needed.
