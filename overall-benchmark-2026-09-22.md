@@ -161,3 +161,23 @@ Polars 1.44.2; 32 configured threads; each run uses best of seven timed repetiti
 | nullable_compare | 1.23 / 3.76 | 0.33x | 5.25 / 4.56 | 1.15x |
 | csv_read | 4.73 / 2.95 | 1.60x | 18.68 / 17.27 | 1.08x |
 | global_sum | 0.07 / 0.12 | 0.58x | 0.26 / 0.25 | 1.04x |
+
+## Candidate integration through PR #187
+
+Merged `main` at `eb23bee` plus the unmerged performance changes in [PRs #175–#178](https://github.com/randyzwitch/dataframe_mojo/pulls?q=is%3Apr+is%3Aopen+175+176+177+178), [#180–#186](https://github.com/randyzwitch/dataframe_mojo/pulls?q=is%3Apr+is%3Aopen+180+181+182+183+184+185+186), and [#187](https://github.com/randyzwitch/dataframe_mojo/pull/187). The integrated optimized runner used Polars 1.44.2 and 32 threads on Linux x86-64. Five complete matched `bench-polars --reps 7` runs checked row counts and checksums for each workload; each cell below is the median time across those five runs. Ratios use the unrounded median times and rows are sorted by the 1M ratio. This is an integration checkpoint; the PRs remain individually reviewable.
+
+| Workload | 100k Mojo / Polars | 100k ratio | 1M Mojo / Polars | 1M ratio |
+|---|---:|---:|---:|---:|
+| grouped_high | 4.10 / 2.88 | 1.42x | 26.19 / 13.80 | 1.90x |
+| grouped_str | 3.94 / 2.05 | 1.92x | 29.98 / 16.10 | 1.86x |
+| grouped_low | 3.14 / 1.73 | 1.82x | 23.20 / 14.43 | 1.61x |
+| sort_multi | 13.38 / 7.20 | 1.86x | 84.09 / 53.00 | 1.59x |
+| join_inner | 3.27 / 4.82 | 0.68x | 41.28 / 26.45 | 1.56x |
+| grouped_skew | 3.23 / 2.17 | 1.49x | 23.90 / 15.73 | 1.52x |
+| arithmetic_chain | 1.39 / 4.85 | 0.29x | 8.07 / 5.55 | 1.45x |
+| filter | 4.87 / 4.15 | 1.17x | 11.17 / 7.78 | 1.44x |
+| csv_read | 4.87 / 2.61 | 1.87x | 19.00 / 17.82 | 1.07x |
+| nullable_compare | 1.20 / 3.66 | 0.33x | 5.30 / 5.04 | 1.05x |
+| global_sum | 0.07 / 0.13 | 0.54x | 0.26 / 0.27 | 0.96x |
+
+The narrowest 100k margin is grouped_str at 1.92x. Individual runs vary, and CI on the newest PRs is still pending at this checkpoint.
