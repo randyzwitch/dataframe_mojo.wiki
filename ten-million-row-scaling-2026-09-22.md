@@ -17,3 +17,7 @@ A single `pixi run -e oracle bench-polars --sizes 10000000 --reps 3` run using a
 | global_sum | 2.07 | 1.67 | 1.24x |
 
 `arithmetic_chain` has shown substantial run-to-run variance at 10M. Separate alternating-process comparisons found that [PR #184](https://github.com/randyzwitch/dataframe_mojo/pull/184) improved its median from 79.88 to 55.02 ms and [PR #185](https://github.com/randyzwitch/dataframe_mojo/pull/185), tested against merged main alone, improved it from 69.06 to 39.72 ms. The combined run above remains over 2x Polars, so more work is needed.
+
+## Expression batch-size exploration
+
+With the combined PR runner plus histogram reuse, changing only the `with_columns` default batch from 1,024 to 8,192 rows reduced the 10M nullable comparison from 10.40–10.87 ms to 6.22–6.50 ms in two paired runs. Arithmetic changed from 33.96–35.28 ms to 32.50–33.16 ms. This was an experiment in a temporary worktree and is not a PR: the larger batch changes an API default, and the arithmetic gap remains above 2x Polars. The experimental source change was reverted.
