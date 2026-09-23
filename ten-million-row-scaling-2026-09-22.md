@@ -39,3 +39,23 @@ One matched `bench-polars --sizes 10000000 --reps 3 --threads 32` checkpoint wit
 | csv_read | 144.16 | 101.22 | 1.4x |
 | nullable_compare | 11.14 | 8.08 | 1.4x |
 | grouped_high | 191.95 | 161.89 | 1.2x |
+
+## Candidate integration through PR #189
+
+One complete matched `bench-polars --sizes 10000000 --reps 3 --threads 32` checkpoint with merged `main` at `eb23bee` plus unmerged performance PRs #175–#178 and #180–#189. The oracle checked row counts and checksums. This is one scaling checkpoint, not a stable median. Rows are sorted by the 10M ratio.
+
+| Workload | Mojo ms | Polars ms | Mojo / Polars |
+|---|---:|---:|---:|
+| filter | 69.02 | 28.83 | 2.39x |
+| join_inner | 398.29 | 166.79 | 2.39x |
+| grouped_low | 197.89 | 106.90 | 1.85x |
+| sort_multi | 1096.09 | 600.59 | 1.82x |
+| grouped_skew | 201.78 | 129.82 | 1.55x |
+| csv_read | 140.22 | 88.92 | 1.58x |
+| arithmetic_chain | 14.27 | 9.82 | 1.45x |
+| nullable_compare | 10.02 | 7.11 | 1.41x |
+| grouped_high | 194.69 | 168.96 | 1.15x |
+| global_sum | 1.80 | 1.56 | 1.15x |
+| grouped_str | 100.82 | 151.54 | 0.67x |
+
+The two remaining >2x rows at this size are filter and join. Their absolute times are approximately 69 ms and 398 ms, respectively.
